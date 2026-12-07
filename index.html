@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>First Project</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <!-- Font font-awesome CDN -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css"
+    />
+    <style>
+      .contact-item {
+        transition: all 0.3s ease;
+      }
+      .contact-item:hover {
+        transform: translateY(-2x);
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0);
+      }
+    </style>
+  </head>
+  <body
+    class="bg-gradient-to-r from-blue-100 to-purple-100 min-h-screen flex items-center justify-center p-4"
+  >
+    <!-- containder -->
+    <div class="container max-w-4xl mx-auto p6">
+      <!-- wrapper -->
+
+      <div class="wrapper bg-white rounded-xl shadow-2xl p-6 md:p-8">
+        <h1
+          class="text-4xl font-extrabold text-center mb-6 text-indigo-600 flex items-center justify-center gap-2"
+        >
+          <i class="fa-solid fa-phone text-indigo-500"></i> Phone Directory
+        </h1>
+        <!-- input form -->
+        <div class="flex flex-col gap-4 mb-6 sm:flex-row sm:flex-wrap sm:gap-3">
+          <input
+            type="text"
+            placeholder="name"
+            name="nameInput"
+            id="nameInput"
+            class="flex-1 min-w-0 p-3 border border-gray-300 focus:outline-none focus:ring-2 focus:ring-indigo-500 rounded-lg bg-gray-50 text-gray-800 placeholder-gray-400"
+          />
+          <input
+            type="text"
+            placeholder="phone"
+            name="phoneInput"
+            id="phoneInput"
+            class="flex-1 min-w-0 p-3 border border-gray-300 focus:outline-none focus:ring-2 focus:ring-indigo-500 rounded-lg bg-gray-50 text-gray-800 placeholder-gray-400"
+          />
+          <input
+            type="text"
+            placeholder="email"
+            name="emailInput"
+            id="emailInput"
+            class="flex-1 min-w-0 p-3 border border-gray-300 focus:outline-none focus:ring-2 focus:ring-indigo-500 rounded-lg bg-gray-50 text-gray-800 placeholder-gray-400"
+          />
+          <buton
+            id="addButton"
+            class="bg-indigo-600 text-white px-4 py-3 rounded-lg hover:bg-indigo-700 transition-colors sm:w-auto flex items-center gap-2 cursor-pointer"
+            ><i class="fa-solid fa-circle-plus fa-icon"></i>Add Contacts</buton
+          >
+        </div>
+
+        <!-- search -->
+        <div class="flex flex-col sm:flex-row gap-4 mb-6 items-center">
+          <input
+            type="text"
+            id="searchInput"
+            name="searchInput"
+            placeholder="Search"
+            class="flex-1 min-w-0 p-3 border border-gray-300 focus:outline-none focus:ring-2 focus:ring-indigo-500 rounded-lg bg-gray-50 text-gray-800 placeholder-gray-400"
+          />
+          <div>Total contacts: <span id="contactCount">0</span></div>
+        </div>
+        <!-- Contact List -->
+        <ul id="contactList" class="space-y-3">
+          <!-- add LI from typescript -->
+        </ul>
+      </div>
+    </div>
+    <script src="./src/script.js"></script>
+  </body>
+</html>
