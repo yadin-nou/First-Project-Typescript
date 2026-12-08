@@ -16,7 +16,7 @@ class PhoneDirectory {
   private searchInput: HTMLInputElement;
   private contactCount: HTMLElement;
   private nextId: number = 1;
-  //private upd: number | null = null;
+  private editingId: number | null = null;
   private updateButton: HTMLButtonElement;
   private cancleButton: HTMLButtonElement;
 
@@ -32,7 +32,7 @@ class PhoneDirectory {
       "updateButton",
     ) as HTMLButtonElement;
     this.cancleButton = document.getElementById(
-      "updateButton",
+      "cancleButton",
     ) as HTMLButtonElement;
 
     this.searchInput = document.getElementById(
@@ -115,10 +115,45 @@ class PhoneDirectory {
     this.nameInput.value = contactPerson[0].name;
     this.phoneInput.value = contactPerson[0].phone;
     this.emailInput.value = contactPerson[0].email;
-    this.updateButton.classList.add("visible");
-    this.cancleButton.classList.add("visible");
-    this.addButton.classList.add("invisible");
-    console.log(contactPerson);
+    this.addButton.classList.add("hidden");
+    this.updateButton.classList.remove("hidden");
+    this.cancleButton.classList.remove("hidden");
+    this.editingId = id;
+    //this.updateButton.addEventListener("click", () => this.updateContact(id));
+
+    //console.log(contactPerson);
+  }
+  private updateContact(): void {
+    // console.log(id);
+    if (this.editingId === null) return;
+    const name: string = this.nameInput.value;
+    const phone: string = this.phoneInput.value;
+    const email: string = this.emailInput.value;
+    if (name === "" || phone === "" || email === "") {
+      alert("Please complete all fields!");
+      return;
+    }
+    //we don't use filter because it is for keep or remove only
+    // map we keep all data but we update by id
+    this.contacts = this.contacts.map((contact) =>
+      contact.id === this.editingId
+        ? { ...contact, name, phone, email }
+        : contact,
+    );
+
+    // console.log(this.contacts);
+    this.renderContacts();
+    this.editingId = null;
+    this.cancelButton();
+  }
+  //cancel Button
+  private cancelButton(): void {
+    this.addButton.classList.remove("hidden");
+    this.updateButton.classList.add("hidden");
+    this.cancleButton.classList.add("hidden");
+    this.nameInput.value = "";
+    this.phoneInput.value = "";
+    this.emailInput.value = "";
   }
   //delete contact
   private deleteContact(id: number): void {
@@ -129,6 +164,8 @@ class PhoneDirectory {
   setupEventListeners(): void {
     this.addButton.addEventListener("click", () => this.addContact());
     this.searchInput.addEventListener("input", () => this.renderContacts());
+    this.cancleButton.addEventListener("click", () => this.cancelButton());
+    this.updateButton.addEventListener("click", () => this.updateContact());
     this.renderContacts();
   }
 }

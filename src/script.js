@@ -3,13 +3,14 @@ class PhoneDirectory {
     constructor() {
         this.contacts = [];
         this.nextId = 1;
+        this.editingId = null;
         this.contactList = document.getElementById("contactList");
         this.nameInput = document.getElementById("nameInput");
         this.phoneInput = document.getElementById("phoneInput");
         this.emailInput = document.getElementById("emailInput");
         this.addButton = document.getElementById("addButton");
         this.updateButton = document.getElementById("updateButton");
-        this.cancleButton = document.getElementById("updateButton");
+        this.cancleButton = document.getElementById("cancleButton");
         this.searchInput = document.getElementById("searchInput");
         this.contactCount = document.getElementById("contactCount");
     }
@@ -82,10 +83,41 @@ class PhoneDirectory {
         this.nameInput.value = contactPerson[0].name;
         this.phoneInput.value = contactPerson[0].phone;
         this.emailInput.value = contactPerson[0].email;
-        this.updateButton.classList.add("visible");
-        this.cancleButton.classList.add("visible");
-        this.addButton.classList.add("invisible");
-        console.log(contactPerson);
+        this.addButton.classList.add("hidden");
+        this.updateButton.classList.remove("hidden");
+        this.cancleButton.classList.remove("hidden");
+        this.editingId = id;
+        //this.updateButton.addEventListener("click", () => this.updateContact(id));
+        //console.log(contactPerson);
+    }
+    updateContact() {
+        // console.log(id);
+        if (this.editingId === null)
+            return;
+        const name = this.nameInput.value;
+        const phone = this.phoneInput.value;
+        const email = this.emailInput.value;
+        if (name === "" || phone === "" || email === "") {
+            alert("Please complete all fields!");
+            return;
+        }
+        //we don't use filter because it is for keep or remove only
+        // map we keep all data but we update by id
+        this.contacts = this.contacts.map((contact) => contact.id === this.editingId
+            ? Object.assign(Object.assign({}, contact), { name, phone, email }) : contact);
+        // console.log(this.contacts);
+        this.renderContacts();
+        this.editingId = null;
+        this.cancelButton();
+    }
+    //cancel Button
+    cancelButton() {
+        this.addButton.classList.remove("hidden");
+        this.updateButton.classList.add("hidden");
+        this.cancleButton.classList.add("hidden");
+        this.nameInput.value = "";
+        this.phoneInput.value = "";
+        this.emailInput.value = "";
     }
     //delete contact
     deleteContact(id) {
@@ -96,6 +128,8 @@ class PhoneDirectory {
     setupEventListeners() {
         this.addButton.addEventListener("click", () => this.addContact());
         this.searchInput.addEventListener("input", () => this.renderContacts());
+        this.cancleButton.addEventListener("click", () => this.cancelButton());
+        this.updateButton.addEventListener("click", () => this.updateContact());
         this.renderContacts();
     }
 }
