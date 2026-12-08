@@ -3,12 +3,13 @@ class PhoneDirectory {
     constructor() {
         this.contacts = [];
         this.nextId = 1;
-        this.editingId = null;
         this.contactList = document.getElementById("contactList");
         this.nameInput = document.getElementById("nameInput");
         this.phoneInput = document.getElementById("phoneInput");
         this.emailInput = document.getElementById("emailInput");
         this.addButton = document.getElementById("addButton");
+        this.updateButton = document.getElementById("updateButton");
+        this.cancleButton = document.getElementById("updateButton");
         this.searchInput = document.getElementById("searchInput");
         this.contactCount = document.getElementById("contactCount");
     }
@@ -76,7 +77,16 @@ class PhoneDirectory {
         this.emailInput.value = "";
     }
     //edit contact
-    editContact(id) { }
+    editContact(id) {
+        const contactPerson = this.contacts.filter((contact) => contact.id === id);
+        this.nameInput.value = contactPerson[0].name;
+        this.phoneInput.value = contactPerson[0].phone;
+        this.emailInput.value = contactPerson[0].email;
+        this.updateButton.classList.add("visible");
+        this.cancleButton.classList.add("visible");
+        this.addButton.classList.add("invisible");
+        console.log(contactPerson);
+    }
     //delete contact
     deleteContact(id) {
         this.contacts = this.contacts.filter((contact) => contact.id !== id);

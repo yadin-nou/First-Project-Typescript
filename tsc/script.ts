@@ -16,7 +16,9 @@ class PhoneDirectory {
   private searchInput: HTMLInputElement;
   private contactCount: HTMLElement;
   private nextId: number = 1;
-  private editingId: number | null = null;
+  //private upd: number | null = null;
+  private updateButton: HTMLButtonElement;
+  private cancleButton: HTMLButtonElement;
 
   constructor() {
     this.contactList = document.getElementById(
@@ -26,6 +28,13 @@ class PhoneDirectory {
     this.phoneInput = document.getElementById("phoneInput") as HTMLInputElement;
     this.emailInput = document.getElementById("emailInput") as HTMLInputElement;
     this.addButton = document.getElementById("addButton") as HTMLButtonElement;
+    this.updateButton = document.getElementById(
+      "updateButton",
+    ) as HTMLButtonElement;
+    this.cancleButton = document.getElementById(
+      "updateButton",
+    ) as HTMLButtonElement;
+
     this.searchInput = document.getElementById(
       "searchInput",
     ) as HTMLInputElement;
@@ -101,7 +110,16 @@ class PhoneDirectory {
     this.emailInput.value = "";
   }
   //edit contact
-  private editContact(id: number): void {}
+  private editContact(id: number): void {
+    const contactPerson = this.contacts.filter((contact) => contact.id === id);
+    this.nameInput.value = contactPerson[0].name;
+    this.phoneInput.value = contactPerson[0].phone;
+    this.emailInput.value = contactPerson[0].email;
+    this.updateButton.classList.add("visible");
+    this.cancleButton.classList.add("visible");
+    this.addButton.classList.add("invisible");
+    console.log(contactPerson);
+  }
   //delete contact
   private deleteContact(id: number): void {
     this.contacts = this.contacts.filter((contact) => contact.id !== id);
